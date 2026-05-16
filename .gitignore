@@ -1,0 +1,8 @@
+/.idea
+/bin
+/pkg
+/entityidws/tests/service_test.yml
+/entityidws/tools/*/config.yml
+/env.*
+/scripts/load/env.*
+/buildtag.build-0

@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<dissertation xmlns="http://www.crossref.org/schema/4.3.4"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://www.crossref.org/schema/4.3.4 http://www.crossref.org/schema/deposit/crossref4.3.4.xsd">
+
+    {{if .FirstName | or .LastName | or .Institution }}
+    <person_name contributor_role="author" sequence="first">
+      {{- with .FirstName }}
+      <given_name>{{ . }}</given_name>
+      {{- end }}
+      {{- with .LastName }}
+      <surname>{{ . }}</surname>
+      {{- end }}
+      {{- with .Institution }}
+      <affiliation>{{ . }}</affiliation>
+      {{- end }}
+   </person_name>
+   {{end}}
+
+   {{if .Title }}
+   <titles>
+      {{- with .Title }}
+      <title>{{ . }}</title>
+      {{- end }}
+   </titles>
+   {{ end }}
+
+   {{if .PubMonth | or .PubDay | or .PubYear }}
+   <approval_date>
+      {{- with .PubMonth }}
+      <month>{{ . }}</month>
+      {{- end }}
+      {{- with .PubDay }}
+      <day>{{ . }}</day>
+      {{- end }}
+      {{- with .PubYear }}
+      <year>{{ . }}</year>
+      {{- end }}
+   </approval_date>
+   {{ end }}
+
+   <institution>
+      <institution_name>University of Virginia</institution_name>
+      <institution_acronym>UVA</institution_acronym>
+      <institution_place>Charlottesville, VA</institution_place>
+      {{- with .Department }}
+      <institution_department>{{ . }}</institution_department>
+      {{- end }}
+   </institution>
+
+   {{- with .Degree }}
+   <degree>{{ . }}</degree>
+   {{- end }}
+
+   {{if .Identifier | or .PublicURL }}
+   <doi_data>
+      {{- with .Identifier }}
+      <doi>{{ . }}</doi>
+      {{- end }}
+      {{- with .PublicURL }}
+      <resource>{{ . }}</resource>
+      {{- end }}
+   </doi_data>
+  {{ end }}
+
+</dissertation>
